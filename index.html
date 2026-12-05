@@ -13,7 +13,7 @@
    COLOUR lavender: near-white lavender ground, lavender panels, deep violet team A, pale lavender team B, rose for overlap; night plum
    TYPE Source Serif 4 600 display + Inter text
    LAYOUT title and four figures across the top, picture full width beneath; phone: stacked, figures in a 2x2 */
-:root{color-scheme:light dark;--bg:light-dark(#fbf9fe,#17121f);--ink:light-dark(#241a33,#ede6f7);--mute:light-dark(#655a78,#ab9fc0);--a:light-dark(#6a4c9c,#b49ae0);--b:light-dark(#d9c9f0,#4a3b62);--red:light-dark(#d6336c,#ff6f9c);--panel:light-dark(#ece3f8,#221a2e);--rule:light-dark(#cdbfe3,#3a2f4b);--lav:light-dark(#b9a2e0,#8b6fc0)}
+:root{color-scheme:light dark;--bg:light-dark(#ece3f8,#17121f);--ink:light-dark(#241a33,#ede6f7);--mute:light-dark(#655a78,#ab9fc0);--a:light-dark(#6a4c9c,#b49ae0);--b:light-dark(#c3ace6,#4a3b62);--red:light-dark(#d6336c,#ff6f9c);--panel:light-dark(#e1d3f4,#221a2e);--rule:light-dark(#bba8da,#3a2f4b);--lav:light-dark(#b9a2e0,#8b6fc0)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -71,18 +71,20 @@ svg text{font:13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:va
 .bars div.cur{outline:2px solid var(--ink);outline-offset:1px}
 .barax{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
 #bounds{height:170px}
+#bounds text{stroke:var(--bg)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);border-top:2px solid var(--ink);padding-top:16px}
 .steps h3{font:600 18px Inter,sans-serif;margin:0 0 6px}
 .steps p{margin:0}
 .verdict{border-left:4px solid var(--lav);padding-left:16px;font-size:17px;max-width:66ch}
 footer{font-size:13px;color:var(--mute)}
+@media(min-width:821px){.toy{position:sticky;top:16px}}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(2){border-right:0}#strips{height:230px}.row{grid-template-columns:3.6em repeat(20,minmax(0,1fr));gap:2px}.c{font-size:0}}
 </style>
 </head>
 <body>
 
-<header class="band" style="background:var(--panel)">
+<header class="band">
   <div class="wrap">
     <div class="tab">Erdős problem #36</div>
     <h1>Split the numbers so the two teams barely line up</h1>
@@ -147,7 +149,7 @@ footer{font-size:13px;color:var(--mute)}
 
 
 
-<section class="band" style="background:var(--panel)">
+<section class="band">
   <div class="wrap">
     <h2>The answer is trapped in a narrow window</h2>
     <p class="lede" style="margin:0 0 8px">Someone proved c can't be below 0.379005. Every split anyone builds gives a number above c, so the best one found so far, 0.380856, is the ceiling. Our curve sits just above it.</p>
