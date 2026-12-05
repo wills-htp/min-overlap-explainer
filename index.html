@@ -65,6 +65,11 @@ svg text{font:13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:va
 .hit.on{background:var(--red)}
 .toyread{font-size:15px;margin:8px 0;font-variant-numeric:tabular-nums}
 .toyread b{color:var(--red)}
+.grow{border-collapse:collapse;width:100%;max-width:460px;font-variant-numeric:tabular-nums;margin:2px 0}
+.grow th,.grow td{padding:7px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+.grow th:first-child,.grow td:first-child{text-align:left}
+.grow th{font-size:14px;color:var(--mute);font-weight:600}
+.grow .lim td{font-weight:600;color:var(--a);border-bottom:0}
 .bars{display:flex;align-items:flex-end;gap:2px;height:90px;border-bottom:1px solid var(--ink)}
 .bars div{flex:1;background:var(--b);position:relative}
 .bars div.w{background:var(--red)}
@@ -100,8 +105,19 @@ footer{font-size:13px;color:var(--mute)}
       <p>Now pick a slide amount k and add it to every number on team B. Count how many of the slid B numbers land exactly on an A number. Try every k and take the worst one, the k with the most matches.</p>
       <p>The goal is to choose the split that makes this worst case as small as possible. For 1 to 20, the best possible split still has a slide with 5 matches (we checked all 184,756 splits by computer).</p>
       <p>Note what's being made small: the number of matches, not k. A split's score is its biggest count over all slides, and it doesn't matter which k produces it.</p>
-      <p>You can't make every slide zero. Each pair of an A number and a B number matches at exactly one slide (k = a − b), so with 10 × 10 = 100 pairs the counts always add up to 100, whatever the split. All you can choose is how those 100 matches are spread out. A good split spreads them as evenly as possible so no slide gets a big pile. That's why the best split has many slides tied at 5: a wide flat top instead of one tall spike.</p>
-      <p>With 2n numbers instead of 20, the best worst case grows like c × n. Erdős asked for the exact value of c. Nobody knows it.</p>
+      <p>What happens with more numbers? Split 1 to 2n into two teams of n. The worst case grows with n, so compare worst case ÷ n:</p>
+      <div class="scroll"><table class="grow">
+        <thead><tr><th>Numbers</th><th>Team size n</th><th>Worst case</th><th>Worst ÷ n</th></tr></thead>
+        <tbody>
+          <tr><td>1–20</td><td>10</td><td>5</td><td>0.500</td></tr>
+          <tr><td>1–40</td><td>20</td><td>8</td><td>0.400</td></tr>
+          <tr><td>1–100</td><td>50</td><td>20</td><td>0.400</td></tr>
+          <tr><td>1–1,000</td><td>500</td><td>198</td><td>0.396</td></tr>
+          <tr class="lim"><td>Huge</td><td>→ ∞</td><td>about c × n</td><td>c</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small" style="margin:6px 0 14px">20 is the true best (every split checked). 40, 100 and 1,000 are the best splits we found by computer search, so the true best could be slightly lower.</p>
+      <p>The ratio drifts down as n grows and settles toward a single number, c. Erdős asked for its exact value, and nobody knows it. It's known to be between 0.379005 and 0.380856, so the ratio at 1,000 numbers (0.396) is still well above it. To get closer you need far more numbers, which is why we switch to a curve: it acts like a split of infinitely many numbers.</p>
     </div>
     <div class="toy">
       <div class="ctrl" style="margin-bottom:10px">
