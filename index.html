@@ -176,7 +176,7 @@ footer{font-size:13px;color:var(--mute)}
 <section class="band">
   <div class="wrap">
     <h2>The answer is trapped in a narrow window</h2>
-    <p class="lede" style="margin:0 0 8px">Every split anyone builds gives a number above c, so the best one found so far, 0.3808556, is the ceiling. The floor has been 0.379005 since 2022. A 2026 proof claims 0.38058, which would make the window about 7 times narrower: our code confirms its numbers, but no person has checked its argument yet.</p>
+    <p class="lede" style="margin:0 0 8px;max-width:none">Every split anyone builds gives a number above c, so the best one found so far, 0.3808556, is the ceiling. The floor has been 0.379005 since 2022. A 2026 proof claims 0.38058, which would make the window about 7 times narrower: our code confirms its numbers, but no person has checked its argument yet.</p>
     <div class="fig" id="bounds"><svg id="sv3" role="img" aria-label="Number line of the bounds"></svg></div>
   </div>
 </section>
@@ -184,7 +184,7 @@ footer{font-size:13px;color:var(--mute)}
 <section class="band">
   <div class="wrap">
     <h2>How we search</h2>
-    <p class="lede" style="margin:0 0 22px">For big n, a split is really a curve: the share of numbers near each spot that belong to team A. We describe it with 800 to 1,600 small steps and let the computer reshape it.</p>
+    <p class="lede" style="margin:0 0 22px;max-width:none">For big n, a split is really a curve: the share of numbers near each spot that belong to team A. We describe it with 800 to 1,600 small steps and let the computer reshape it.</p>
     <div class="steps">
       <div><h3>Many starting guesses</h3><p>Begin from lots of random symmetric shapes. Each one leads the search to a different spot.</p></div>
       <div><h3>Polish</h3><p>A linear-programming optimizer nudges all the steps at once to push the worst slide down, over and over until it stops improving.</p></div>
