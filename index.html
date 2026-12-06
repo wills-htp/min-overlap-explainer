@@ -23,7 +23,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple
 .wrap{max-width:1240px;margin:0 auto}
 .tab{display:inline-block;background:var(--a);color:#fff;font-weight:600;font-size:14px;padding:4px 10px;margin-bottom:14px}
 h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
-h1{font-size:clamp(32px,4.6vw,52px);max-width:22ch}
+h1{font-size:clamp(32px,4.6vw,52px);max-width:none}
 h2{font-size:clamp(26px,3vw,34px);margin-bottom:14px}
 .lede{font-size:17px;max-width:none;margin:14px 0 0;color:var(--ink)}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:26px}
@@ -176,7 +176,7 @@ footer{font-size:13px;color:var(--mute)}
 <section class="band">
   <div class="wrap">
     <h2>The answer is trapped in a narrow window</h2>
-    <p class="lede" style="margin:0 0 8px;max-width:none">Every split anyone builds gives a number above c, so the best one found so far, 0.3808556, is the ceiling. The floor was 0.379005 from 2022. In 2026 another researcher proved it is at least 0.38058, which makes the window about 7 times narrower. Their proof is written in Lean, a language in which a computer checks every logical step. We verified it: we ran that check ourselves and it passed, and our own code confirms the numbers it uses.</p>
+    <p class="lede" style="margin:0 0 8px;max-width:none">Every split anyone builds gives a number above c, so the best one found so far, 0.3808556, is the ceiling. The floor was 0.379005 from 2022. In 2026 another researcher proved it is at least 0.38058, which makes the window about 7 times narrower. Their proof is written in Lean, a language in which a computer checks every logical step. We independently verified it three separate ways: we rebuilt the computer-checked proof, wrote our own checker for its numbers from scratch, and wrote out the argument in full. All three agree.</p>
     <div class="fig" id="bounds"><svg id="sv3" role="img" aria-label="Number line of the bounds"></svg></div>
   </div>
 </section>
@@ -206,7 +206,7 @@ footer{font-size:13px;color:var(--mute)}
       <li><b>5 Dec</b><span>Re-scored the ten newer records on Terence Tao's table; all ten hold. The best, 0.3808556290, is the new record.</span></li>
       <li><b>5 Dec</b><span>Our code confirmed the numbers behind the claimed 0.38058 floor. Its argument still needs a person to read it.</span></li>
       <li><b>6 Dec</b><span>An AI read the whole written argument behind the 0.38058 floor, all three cases, and found no gaps.</span></li>
-      <li><b>6 Dec</b><span>Verified another researcher's proof of the 0.38058 floor by running its computer check (Lean) ourselves. It passed, so we now count 0.38058 as the proven floor.</span></li>
+      <li><b>6 Dec</b><span>Independently verified the new 0.38058 floor, three separate ways. We rebuilt its computer-checked (Lean) proof, wrote our own checker for its numbers from scratch without using any of the author's code, and wrote out the argument in full ourselves. All three agree, so 0.38058 is now the proven floor.</span></li>
       <li><b>6 Dec</b><span>21 more starting points tried. The best newcomer reached 0.380947 and was still improving; long runs on it are going now.</span></li>
       <li><b>Running</b><span>A search for the best split of 1–68, the first size nobody knows. It takes days.</span></li>
     </ol>
