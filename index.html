@@ -148,10 +148,10 @@ footer{font-size:13px;color:var(--mute)}
     <h2>The real thing: a curve instead of 20 numbers</h2>
     <p class="lede" style="margin:0">For huge n, a split is described by a curve: how much of each stretch of numbers belongs to team A. Sliding works the same way, and the score is again the worst slide. Here are our best curve and the record.</p>
     <div class="figs">
-      <div class="k-rec"><b>0.3808556</b><span>Best known (checked exactly by us)</span></div>
-      <div class="k-ours"><b>0.380913</b><span>Our best</span></div>
+      <div class="k-rec"><b>0.3808556</b><span>Best proven ceiling (checked exactly by us)</span></div>
+      <div class="k-ours"><b>0.380913</b><span>Our best ceiling</span></div>
       <div><b>0.000057</b><span>The gap, about 0.015%</span></div>
-      <div><b>0.379005</b><span>Proven floor; a newer 0.38058 is being checked</span></div>
+      <div><b>0.379005</b><span>Proven floor; a higher claimed floor, 0.38058, is being checked</span></div>
     </div>
 
     <div class="stage">
@@ -319,9 +319,9 @@ function bounds(){
   [0.379,0.380].forEach(v=>{s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${y+14}" y2="${y+20}" stroke="var(--ink)"/><text x="${X(v)}" y="${y+36}" text-anchor="middle">${v.toFixed(3)}</text>`;});
   const mk=(v,col,txt,yy,anchor,dash)=>{const up=yy<y;s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${up?yy+6:y+14}" y2="${up?y-14:yy-14}" stroke="${col}" stroke-width="2.5"${dash?' stroke-dasharray="4 3"':''}/><text x="${X(v)}" y="${yy}" text-anchor="${anchor}" style="fill:${col};font-weight:600">${txt}</text>`;};
   mk(0.379005,'var(--ink)',nw?'Floor 0.379005':'Proven floor 0.379005',y-46,'start');
-  mk(0.3808556,'var(--a)',nw?'Record 0.3808556':'Best known 0.3808556',y-46,'end');
-  mk(0.38058,'var(--a)',nw?'0.38058?':'Claimed floor 0.38058 (being checked)',y+66,'end',true);
-  mk(0.380913,'var(--red)',nw?'Ours 0.380913':'Our best 0.380913',y+100,'end');
+  mk(0.3808556,'var(--a)',nw?'Ceiling 0.3808556':'Best proven ceiling 0.3808556',y-46,'end');
+  mk(0.38058,'var(--a)',nw?'Claimed floor 0.38058':'Claimed floor 0.38058 (being checked)',y+66,'end',true);
+  mk(0.380913,'var(--red)',nw?'Our ceiling 0.380913':'Our best ceiling 0.380913',y+100,'end');
   sv3.innerHTML=s;
 }
 const ro3=new ResizeObserver(bounds);ro3.observe(sv3);
