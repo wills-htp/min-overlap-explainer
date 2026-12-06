@@ -139,7 +139,7 @@ footer{font-size:13px;color:var(--mute)}
         </tbody>
       </table></div>
       <p class="small" style="margin:6px 0 14px">20, 40 and 60 are true bests: every possible split was ruled out by an exhaustive computer search (we computed every size up to 60 numbers, matching the published list, OEIS A393584). 100 and 1,000 are the best splits we found, so the true best could be slightly lower.</p>
-      <p>The ratio drifts down as n grows and settles toward a single number, c. Erdős asked for its exact value, and nobody knows it. It's known to be between 0.379005 and 0.3808556, so the ratio at 1,000 numbers (0.396) is still well above it. To get closer you need far more numbers, which is why we switch to a curve: it acts like a split of infinitely many numbers.</p>
+      <p>The ratio drifts down as n grows and settles toward a single number, c. Erdős asked for its exact value, and nobody knows it. It's known to be between 0.38058 and 0.3808556, so the ratio at 1,000 numbers (0.396) is still well above it. To get closer you need far more numbers, which is why we switch to a curve: it acts like a split of infinitely many numbers.</p>
   </div>
 </section>
 
@@ -151,7 +151,7 @@ footer{font-size:13px;color:var(--mute)}
       <div class="k-rec"><b>0.3808556</b><span>Best proven ceiling (checked exactly by us)</span></div>
       <div class="k-ours"><b>0.380913</b><span>Our best ceiling</span></div>
       <div><b>0.000057</b><span>The gap, about 0.015%</span></div>
-      <div><b>0.379005</b><span>Proven floor; a higher claimed floor, 0.38058, is being checked</span></div>
+      <div><b>0.38058</b><span>Proven floor (2026; it was 0.379005 since 2022)</span></div>
     </div>
 
     <div class="stage">
@@ -176,7 +176,7 @@ footer{font-size:13px;color:var(--mute)}
 <section class="band">
   <div class="wrap">
     <h2>The answer is trapped in a narrow window</h2>
-    <p class="lede" style="margin:0 0 8px;max-width:none">Every split anyone builds gives a number above c, so the best one found so far, 0.3808556, is the ceiling. The floor has been 0.379005 since 2022. A 2026 proof claims 0.38058, which would make the window about 7 times narrower: our code confirms its numbers, and an AI read of its argument found no gaps, but no person has checked it yet.</p>
+    <p class="lede" style="margin:0 0 8px;max-width:none">Every split anyone builds gives a number above c, so the best one found so far, 0.3808556, is the ceiling. The floor was 0.379005 from 2022. A 2026 proof raised it to 0.38058 and made the window about 7 times narrower. That proof is written in Lean, a language in which a computer checks every logical step. We built it ourselves and it checks out. Our code also confirms its numbers.</p>
     <div class="fig" id="bounds"><svg id="sv3" role="img" aria-label="Number line of the bounds"></svg></div>
   </div>
 </section>
@@ -205,14 +205,15 @@ footer{font-size:13px;color:var(--mute)}
       <li><b>5 Dec</b><span>Computed the true best split for every size up to 60 numbers. All 30 values match the published list.</span></li>
       <li><b>5 Dec</b><span>Re-scored the ten newer records on Terence Tao's table; all ten hold. The best, 0.3808556290, is the new record.</span></li>
       <li><b>5 Dec</b><span>Our code confirmed the numbers behind the claimed 0.38058 floor. Its argument still needs a person to read it.</span></li>
-      <li><b>6 Dec</b><span>An AI read the whole argument behind the claimed 0.38058 floor, all three cases, and found no gaps. It still counts as claimed until a person reads it.</span></li>
+      <li><b>6 Dec</b><span>An AI read the whole written argument behind the 0.38058 floor, all three cases, and found no gaps.</span></li>
+      <li><b>6 Dec</b><span>Built the computer-checked (Lean) proof of the 0.38058 floor ourselves. It checks out, so 0.38058 is now the proven floor.</span></li>
       <li><b>6 Dec</b><span>21 more starting points tried. The best newcomer reached 0.380947 and was still improving; long runs on it are going now.</span></li>
       <li><b>Running</b><span>A search for the best split of 1–68, the first size nobody knows. It takes days.</span></li>
     </ol>
   </div>
 </section>
 
-<footer class="band" style="padding-top:0"><div class="wrap">Bounds as of 6 December 2026. Record: [Sam2026h] on Terence Tao's optimization-problems table (teorth.github.io/optimizationproblems), re-scored exactly by us. Floor: White (2022). Newer floor: [Uma2026], same table.</div></footer>
+<footer class="band" style="padding-top:0"><div class="wrap">Bounds as of 6 December 2026. Record: [Sam2026h] on Terence Tao's optimization-problems table (teorth.github.io/optimizationproblems), re-scored exactly by us. Floor: [Uma2026], same table, Lean proof built and checked by us (github.com/hhmm-umr/erdos-36-lower-bound). Previous floor: White (2022).</div></footer>
 
 <script>
 {
@@ -314,12 +315,13 @@ function bounds(){
   const X=v=>m+(v-lo)/(hi-lo)*(W-2*m),y=100,nw=W<520;
   let s=`<rect x="${X(0.379005)}" y="${y-14}" width="${X(0.3808556)-X(0.379005)}" height="28" fill="var(--b)" opacity=".55"/>`;
   s+=`<rect x="${X(0.38058)}" y="${y-14}" width="${X(0.3808556)-X(0.38058)}" height="28" fill="var(--a)" opacity=".45"/>`;
-  s+=`<text x="${(X(0.379005)+X(0.38058))/2}" y="${y+5}" text-anchor="middle" style="stroke:none">${nw?'c is here':'c is somewhere in here'}</text>`;
+  s+=`<text x="${(X(0.379005)+X(0.38058))/2}" y="${y+5}" text-anchor="middle" style="stroke:none">${nw?'ruled out':'ruled out in 2026'}</text>`;
+  if(!nw)s+=`<text x="${(X(0.38058)+X(0.3808556))/2}" y="${y+5}" text-anchor="middle" style="stroke:none;font-weight:600">c is here</text>`;
   s+=`<line x1="${m}" x2="${W-m}" y1="${y+14}" y2="${y+14}" stroke="var(--ink)"/>`;
   const mk=(v,col,txt,yy,anchor,dash)=>{const up=yy<y;s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${up?yy+6:y+14}" y2="${up?y-14:yy-14}" stroke="${col}" stroke-width="2.5"${dash?' stroke-dasharray="4 3"':''}/><text x="${X(v)}" y="${yy}" text-anchor="${anchor}" style="fill:${col};font-weight:600">${txt}</text>`;};
-  mk(0.379005,'var(--ink)',nw?'Floor 0.379005':'Proven floor 0.379005',y+70,'start');
+  mk(0.379005,'var(--mute)',nw?'Old floor 0.379005':'Old floor 0.379005 (2022)',y+70,'start',true);
   mk(0.3808556,'var(--a)',nw?'Ceiling 0.3808556':'Best proven ceiling 0.3808556',y-42,'end');
-  mk(0.38058,'var(--a)',nw?'Claimed floor 0.38058':'Claimed floor 0.38058 (being checked)',y+102,'end',true);
+  mk(0.38058,'var(--ink)',nw?'Proven floor 0.38058':'Proven floor 0.38058 (2026)',y+102,'end');
   mk(0.380913,'var(--red)',nw?'Our ceiling 0.380913':'Our best ceiling 0.380913',y-72,'end');
   sv3.innerHTML=s;
 }
