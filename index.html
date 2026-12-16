@@ -149,7 +149,7 @@ footer{font-size:13px;color:var(--mute)}
     <p class="lede" style="margin:0">For huge n, a split is described by a curve: how much of each stretch of numbers belongs to team A. Sliding works the same way, and the score is again the worst slide. Here are our best curve and the record.</p>
     <div class="figs">
       <div class="k-rec"><b>0.3808549</b><span>Best proven ceiling (checked exactly by us)</span></div>
-      <div class="k-ours"><b>0.380866</b><span>Our best ceiling</span></div>
+      <div class="k-ours"><b>0.380866</b><span>Our best curve: also a proven ceiling, but above the record</span></div>
       <div><b>0.000011</b><span>How far our best is behind the record (lower is better), about 0.003%</span></div>
       <div><b>0.380683</b><span>Proven floor (2026, checked by us; it was 0.379005 since 2022)</span></div>
     </div>
@@ -331,7 +331,7 @@ function bounds(){
   mk(0.379005,'var(--mute)',nw?'Old floor 0.379005':'Old floor 0.379005 (2022)',y+70,'start',true);
   mk(0.3808549,'var(--a)',nw?'Ceiling 0.3808549':'Best proven ceiling 0.3808549',y-42,'end');
   mk(0.380683,'var(--ink)',nw?'Proven floor 0.380683':'Proven floor 0.380683 (2026)',y+102,'end');
-  mk(0.380866,'var(--red)',nw?'Our ceiling 0.380866':'Our best ceiling 0.380866',y-72,'end');
+  mk(0.380866,'var(--red)',nw?'Our curve 0.380866':'Our best curve 0.380866',y-72,'end');
   sv3.innerHTML=s;
 }
 const ro3=new ResizeObserver(bounds);ro3.observe(sv3);
