@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The best split of 1 to 68</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+/* Companion to the main explainer (index.html): same lavender palette, type and voice.
+   PICTURE the real cost-14 split of 1-68, team B sliding under team A, matches in rose, all 135 counts beneath */
+:root{color-scheme:light dark;--bg:light-dark(#ece3f8,#17121f);--ink:light-dark(#241a33,#ede6f7);--mute:light-dark(#655a78,#ab9fc0);--a:light-dark(#6a4c9c,#b49ae0);--b:light-dark(#c3ace6,#4a3b62);--red:light-dark(#d6336c,#ff6f9c);--panel:light-dark(#e1d3f4,#221a2e);--rule:light-dark(#bba8da,#3a2f4b);--lav:light-dark(#b9a2e0,#8b6fc0)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--a);text-underline-offset:2px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.tab{display:inline-block;background:var(--a);color:#fff;font-weight:600;font-size:14px;padding:4px 10px;margin-bottom:14px}
+.back{display:inline-block;margin-bottom:18px;font-size:14px}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px)}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:14px}
+h3{font:600 18px Inter,sans-serif;margin:0 0 6px}
+p{margin:0 0 12px}
+.lede{font-size:17px;margin:14px 0 0}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:26px}
+.figs div{padding:12px 14px 4px 0;border-right:1px solid var(--rule);margin-right:14px}
+.figs div:last-child{border-right:0}
+.figs b{display:block;font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(24px,3vw,34px);white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--a)}
+.figs span{font-size:14px;color:var(--mute)}
+.stage{background:var(--panel);padding:18px clamp(12px,2vw,24px) 14px;margin-top:18px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.btn{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.slide{flex:1 1 260px;display:flex;align-items:center;gap:10px}
+.slide label{font-weight:600;white-space:nowrap}
+input[type=range]{flex:1;height:44px;accent-color:var(--red);background:transparent}
+#strip{width:100%;height:auto;display:block;margin-top:8px}
+#strip text{font:11px Inter,sans-serif;fill:var(--mute)}
+.read{font-size:16px;margin:8px 0;font-variant-numeric:tabular-nums}
+.read b{color:var(--red)}
+.bars{display:flex;align-items:flex-end;gap:1px;height:110px;border-bottom:1px solid var(--ink);position:relative}
+.bars div{flex:1;background:var(--b)}
+.bars div.w{background:var(--red)}
+.bars div.cur{outline:2px solid var(--ink);outline-offset:1px}
+.bars .line{position:absolute;left:0;right:0;border-top:1px dashed var(--ink);background:none;flex:none}
+.bars .line span{position:absolute;right:0;top:-18px;font-size:12px;color:var(--mute)}
+.barax{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.small{font-size:13px;color:var(--mute);margin:10px 0 0}
+.sets{font-variant-numeric:tabular-nums;font-size:15px;background:var(--panel);padding:12px 16px;margin:10px 0 14px}
+.sets b{display:inline-block;min-width:1.6em}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);border-top:2px solid var(--ink);padding-top:16px;margin-top:8px}
+.steps p{margin:0}
+.checks{list-style:none;padding:0;margin:8px 0 0}
+.checks li{padding:9px 0;border-top:1px solid var(--rule)}
+.verdict{border-left:4px solid var(--lav);padding-left:16px;font-size:17px}
+footer{font-size:13px;color:var(--mute)}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(2){border-right:0}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <a class="back" href="./">← Back to the main explainer</a><br>
+    <div class="tab">New result · Erdős problem #36</div>
+    <h1>The best split of 1 to 68 has 14 matches</h1>
+    <p class="lede">Split the numbers 1 to 68 into two teams of 34. However you do it, some slide k gives at least 14 matches, and there is a split where no slide gives more than 14. Nobody had worked out this size before. Here is what we did and how you can check it.</p>
+    <div class="figs">
+      <div><b>14</b><span>Fewest worst-case matches for 1–68 (M(34) in the usual notation)</span></div>
+      <div><b>1.4 × 10<sup>19</sup></b><span>Possible splits, too many to try one by one</span></div>
+      <div><b>4,999</b><span>Pieces the search was cut into; every one came back empty</span></div>
+      <div><b>77</b><span>CPU-days on three computers, 5 to 17 December 2026</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Half one: a split with 14 matches</h2>
+    <p>As on the <a href="./">main page</a>: add k to every number on team B and count how many land exactly on an A number. A split's score is its worst k. This split scores 14:</p>
+    <div class="sets">
+      <b>A</b> 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 14, 17, 19, 23, 24, 26, 29, 35, 37, 46, 50, 51, 54, 56, 57, 58, 61, 62, 63, 64, 65, 66, 67, 68<br>
+      <b>B</b> 8, 12, 13, 15, 16, 18, 20, 21, 22, 25, 27, 28, 30, 31, 32, 33, 34, 36, 38, 39, 40, 41, 42, 43, 44, 45, 47, 48, 49, 52, 53, 55, 59, 60
+    </div>
+    <p>Try it below. Team B (the pale row) slides by k; every B number that lands on an A number is marked. The bars show the count for every k from −67 to 67. None goes above 14, and 20 of them reach it.</p>
+    <div class="stage">
+      <div class="ctrl">
+        <div class="slide"><label for="k">Slide k</label><input id="k" type="range" min="-67" max="67" value="1"></div>
+        <button class="btn" id="worst">Next k with 14</button>
+      </div>
+      <svg id="strip" viewBox="0 0 1000 120" role="img" aria-label="Team A, and team B shifted by k, with matches marked"></svg>
+      <p class="read" id="read" aria-live="polite"></p>
+      <div class="bars" id="bars" aria-label="Matches at every slide k"></div>
+      <div class="barax"><span>k = −67</span><span>0</span><span>67</span></div>
+      <p class="small">Counts computed in your browser from the two lists above. Example, k = 1: the B numbers 8, 13, 16, 18, 22, 25, 28, 34, 36, 45, 49, 53, 55 and 60 move to 9, 14, 17, 19, 23, 26, 29, 35, 37, 46, 50, 54, 56 and 61, all on team A: 14 matches.</p>
+    </div>
+    <p style="margin-top:16px">This half is easy to check: 34 × 34 = 1,156 pairs to sort by their difference, by hand or with a few lines of code. It shows the answer is <b>at most</b> 14.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Half two: no split does better</h2>
+    <p>To show the answer is <b>at least</b> 14, we have to rule out every split with 13 or fewer. There are about 1.4 × 10<sup>19</sup> splits (after the trick below), far too many to score one at a time. The search program uses three ideas:</p>
+    <div class="steps">
+      <div><h3>Build and give up early</h3><p>Decide 1, 2, 3, … one at a time, each into A or B, like walking down a tree. Keep a running count for every difference. Counts only go up as numbers are added, so as soon as one reaches 14, nothing added later can fix it, and that whole branch is dropped. Most branches die early.</p></div>
+      <div><h3>Swap the teams</h3><p>Swapping A and B turns every slide k into −k, so the worst count doesn't change. So 1 can always go on team A, which halves the work.</p></div>
+      <div><h3>A counting shortcut</h3><p>For a distance d, (pairs where the A number is d bigger) − (pairs where the B number is d bigger) = (A numbers among the last d) − (A numbers among the first d). Past halfway, this is known before all the pairs are, so the program can see some dead branches sooner. That made it 3 to 4 times faster.</p></div>
+    </div>
+    <p style="margin-top:18px">The tree was cut into 4,999 pieces by where the first 18 numbers go, and the pieces were shared across three computers. All 4,999 came back with no split of score 13 or less, after about 1.7 × 10<sup>14</sup> steps and 77 CPU-days. So the best split of 1 to 68 scores exactly 14.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Why we trust it</h2>
+    <ul class="checks">
+      <li><b>Known answers.</b> The same program reproduces every published value from 1–2 up to 1–60, and two separately written programs agree with it up to 1–50.</li>
+      <li><b>Nothing missing.</b> Separate code read the raw logs: all 4,999 pieces are there, every one empty.</li>
+      <li><b>Reruns match.</b> Eight pieces were run twice, on different processors or with a freshly built program, and the step counts matched exactly.</li>
+      <li><b>The shortcut is safe.</b> With the counting shortcut turned off, the program finds exactly the same splits on smaller sizes.</li>
+      <li><b>The weak spot.</b> One program did the whole search for 1–68. No independently written program has repeated it.</li>
+    </ul>
+    <p style="margin-top:14px">A bonus: for 1 to 70 the answer is also 14. A computer-checked (Lean) proof shows every split of 1 to 2n has a slide with at least 0.38063625 × n matches, which is more than 13 for n = 35, and we have a split of 1–70 that scores 14. (This one had already been noted by someone else.)</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Next: the encyclopedia of sequences</h2>
+    <p class="verdict">The list of best scores, 1, 1, 2, 2, 3, 3, 3, 4, … for 1–2, 1–4, 1–6, …, is entry A393584 in the On-Line Encyclopedia of Integer Sequences (OEIS), the reference mathematicians use to look up sequences. It stops at 1–66. Our 14 for 1–68 is the first missing term.</p>
+    <p><b>Why submit it.</b> Once it's in the OEIS, anyone who meets this sequence finds the new value with a source attached, and can check it or build on it. It also lets the 1–70 value join the list, and it brings up to date a note on the entry that still calls 1–68 open.</p>
+    <p><b>Why it isn't submitted yet.</b> AI agents wrote the search program, ran it and checked the logs. The OEIS asks for a human submitter who has checked the terms and understands how they were found, and it doesn't accept AI-written comments. So before it goes in, a person in our group will check the split above, read the search program, and write the submission in their own words.</p>
+  </div>
+</section>
+
+<footer class="band" style="padding-top:0"><div class="wrap">Result as of 17 December 2026. OEIS entry: oeis.org/A393584. The lower bound used for 1–70 is [Du2026-1b] on Terence Tao's optimization-problems table (teorth.github.io/optimizationproblems), with a Lean proof we rebuilt ourselves. <a href="./">Main explainer</a>.</div></footer>
+
+<script>
+{
+const A=[1,2,3,4,5,6,7,9,10,11,14,17,19,23,24,26,29,35,37,46,50,51,54,56,57,58,61,62,63,64,65,66,67,68];
+const L=68, inA=new Array(L+1).fill(false); A.forEach(x=>inA[x]=true);
+const B=[];for(let i=1;i<=L;i++)if(!inA[i])B.push(i);
+const cnt=k=>B.filter(b=>b+k>=1&&b+k<=L&&inA[b+k]).length;
+const ks=[];for(let k=-67;k<=67;k++)ks.push(k);
+const counts=ks.map(cnt), MAX=Math.max(...counts);
+const bars=document.getElementById('bars');
+ks.forEach((k,i)=>{const d=document.createElement('div');d.style.height=(counts[i]/MAX*100)+'%';if(counts[i]===MAX)d.className='w';d.title=`k = ${k}: ${counts[i]}`;bars.appendChild(d)});
+const ln=document.createElement('div');ln.className='line';ln.style.bottom='100%';ln.innerHTML='<span>14</span>';bars.appendChild(ln);
+const sv=document.getElementById('strip'), sl=document.getElementById('k'), rd=document.getElementById('read');
+const W=1000, pad=30, cell=(W-2*pad)/L;
+function x(i){return pad+(i-1)*cell}
+function draw(){
+  const k=+sl.value; let s='';
+  for(let i=1;i<=L;i++) s+=`<rect x="${x(i)+1}" y="20" width="${cell-2}" height="26" rx="3" fill="${inA[i]?'var(--a)':'transparent'}" stroke="${inA[i]?'none':'var(--rule)'}" stroke-dasharray="${inA[i]?'':'2 2'}"/>`;
+  let m=0;
+  B.forEach(b=>{const p=b+k; if(p<1||p>L)return; const hit=inA[p]; if(hit)m++;
+    s+=`<rect x="${x(p)+1}" y="60" width="${cell-2}" height="26" rx="3" fill="var(--b)"/>`;
+    if(hit)s+=`<rect x="${x(p)+1}" y="49" width="${cell-2}" height="8" rx="2" fill="var(--red)"/>`;});
+  s+=`<text x="${pad-6}" y="38" text-anchor="end">A</text><text x="${pad-6}" y="78" text-anchor="end">B+k</text>`;
+  [1,10,20,30,40,50,60,68].forEach(i=>s+=`<text x="${x(i)+cell/2}" y="104" text-anchor="middle">${i}</text>`);
+  sv.innerHTML=s;
+  rd.innerHTML=`k = ${k}: <b>${m}</b> of the shifted B numbers land on A.${m===MAX?' That is the worst case, 14.':''}`;
+  [...bars.children].forEach((d,i)=>{if(i<ks.length)d.classList.toggle('cur',ks[i]===k)});
+}
+sl.addEventListener('input',draw);
+document.getElementById('worst').addEventListener('click',()=>{
+  const k=+sl.value; const next=ks.find(j=>j>k&&cnt(j)===MAX) ?? ks.find(j=>cnt(j)===MAX); sl.value=next; draw();});
+draw();
+}
+</script>
+</body>
+</html>
