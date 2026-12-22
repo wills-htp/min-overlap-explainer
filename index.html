@@ -154,7 +154,7 @@ footer{font-size:13px;color:var(--mute)}
         </tbody>
       </table></div>
       <p class="small" style="margin:6px 0 14px">20, 40 and 60 are true bests: every possible split was ruled out by an exhaustive computer search (we computed every size up to 60 numbers, matching the published list, OEIS A393584). 100 and 1,000 are the best splits we found, so the true best could be slightly lower.</p>
-      <p>The ratio drifts down as n grows and settles toward a single number, c. Erdős asked for its exact value, and nobody knows it. It's known to be between 0.3806835 and 0.3808549, so the ratio at 1,000 numbers (0.396) is still well above it. To get closer you need far more numbers, which is why we switch to a curve: it acts like a split of infinitely many numbers.</p>
+      <p>The ratio drifts down as n grows and settles toward a single number, c. Erdős asked for its exact value, and nobody knows it. It's known to be between 0.3807001 and 0.3808549, so the ratio at 1,000 numbers (0.396) is still well above it. To get closer you need far more numbers, which is why we switch to a curve: it acts like a split of infinitely many numbers.</p>
   </div>
 </section>
 
@@ -166,7 +166,7 @@ footer{font-size:13px;color:var(--mute)}
       <div class="k-rec"><b>0.3808549</b><span>Best proven ceiling (checked exactly by us)</span></div>
       <div class="k-ours"><b>0.380866</b><span>Our best curve: also a proven ceiling, but above the record</span></div>
       <div><b>0.000011</b><span>How far our best is behind the record (lower is better), about 0.003%</span></div>
-      <div><b>0.3806835</b><span>Proven floor (2026, checked by us; it was 0.379005 since 2022)</span></div>
+      <div><b>0.3807001</b><span>Proven floor (2026, checked by us; it was 0.379005 since 2022)</span></div>
     </div>
 
     <div class="stage">
@@ -181,7 +181,7 @@ footer{font-size:13px;color:var(--mute)}
       <div class="fig" id="strips"><svg id="sv1" role="img" aria-label="Team A density, team B slid along, and where they match"></svg></div>
       <div class="fig" id="curve"><svg id="sv2" role="img" aria-label="Amount of overlap for every slide"></svg></div>
       <p class="read" id="read"></p>
-      <p class="small">Height of a strip = what fraction of the numbers near that spot belong to that team. Both are drawn from simplified versions, 432 steps for ours and 428 for the record (the newest record is a fine-tuning of the one drawn here and looks the same at this size). Official scores come from the full curves, 1,728 steps for ours and 3,506,176 for the record. Where needed, a curve is mirrored or drawn with the teams swapped so the two line up, which doesn't change its score.</p>
+      <p class="small">Height of a strip = what fraction of the numbers near that spot belong to that team. Both are drawn from simplified versions, 432 steps for ours and 428 for the record (the newest record is a fine-tuning of the one drawn here and looks the same at this size). Official scores come from the full curves, 1,728 steps for ours and 219,136 for the record. Where needed, a curve is mirrored or drawn with the teams swapped so the two line up, which doesn't change its score.</p>
     </div>
   </div>
 </section>
@@ -191,7 +191,7 @@ footer{font-size:13px;color:var(--mute)}
 <section class="band">
   <div class="wrap">
     <h2>The answer is trapped in a narrow window</h2>
-    <p class="lede" style="margin:0 0 8px;max-width:none">Every split anyone builds gives a number above c, so the best one found so far, 0.3808549, is the ceiling. The floor was 0.379005 from 2022. In 2026 other researchers raised it, first to 0.38058, then to 0.38063625, then to 0.380662, then to 0.380683166, then to 0.380683413, and now to 0.38068352, which makes the window more than 10 times narrower. The first two proofs are written in Lean, a language in which a computer checks every logical step. We rebuilt both on our own machine, and both pass. The four newest aren't in Lean. Each splits the problem into many cases: 246 for the first, and 60,000 to 81,000 small boxes for each of the other three. For each we wrote our own exact checker, and every case passes. A second AI then tried to break each written argument and found no gap. That is good evidence, but not as strong as a Lean proof.</p>
+    <p class="lede" style="margin:0 0 8px;max-width:none">Every split anyone builds gives a number above c, so the best one found so far, 0.3808549, is the ceiling. The floor was 0.379005 from 2022. In 2026 other researchers raised it, first to 0.38058, then to 0.38063625, then to 0.380662, then to 0.380683166, then to 0.380683413, then to 0.38068352, and now to 0.3807001, which makes the window about 12 times narrower. The first two proofs are written in Lean, a language in which a computer checks every logical step. We rebuilt both on our own machine, and both pass. The five newest aren't in Lean. Each splits the problem into many cases: 246 for the first, 60,000 to 81,000 small boxes for each of the next three, and 327,240 for the newest. For each we wrote our own exact checker, and every case passes. A second AI then tried to break each written argument and found no gap. That is good evidence, but not as strong as a Lean proof.</p>
     <div class="fig" id="bounds"><svg id="sv3" role="img" aria-label="Number line of the bounds"></svg></div>
   </div>
 </section>
@@ -236,11 +236,12 @@ footer{font-size:13px;color:var(--mute)}
       <li><b>17 Dec</b><span>The search for the best split of 1–68, the first size nobody knew, finishes after 77 CPU-days: the answer is 14. <a href="m34.html" style="color:var(--a)">What we did</a>.</span></li>
       <li><b>18 Dec</b><span>Both bounds move, both by Ahraz Arifuddin. The record drops to 0.38085488679 on 7,012,352 steps, fine-tuning Devin Wright's and J. P. Samar's curves; our scorer confirms it exactly. The floor goes up to 0.380683413, using a tighter way to bound the integrals in Devin Wright's method and 62,882 boxes. We added that bound to our checker, every box passes, and a second AI found no gap in the new step.</span></li>
       <li><b>19 Dec</b><span>Both bounds move again, both by Nakul Tiruviluamala. The record drops a little further, on half as many steps (3,506,176); our scorer confirms it exactly. The floor goes up to 0.38068352, with 24 new inequalities and a new set of 81,286 boxes for the same method. Our checker passes every box, and rejects eight deliberately broken copies.</span></li>
+      <li><b>21 Dec</b><span>Both bounds move. The record drops to 0.38085483629, its biggest step since 6 December, by GitHub user pinfloyd, fine-tuning curves by Nakul Tiruviluamala and DeepLSUN on 219,136 steps; our scorer confirms all three exactly. Rounded up, it's still 0.3808549. The floor goes up to 0.3807001. It's J. P. Samar's, using nine measurements of the curve instead of six and 327,240 boxes. We wrote a new checker for it, every box passes, and a second AI found no gap in the argument.</span></li>
     </ol>
   </div>
 </section>
 
-<footer class="band" style="padding-top:0"><div class="wrap">Bounds as of 19 December 2026. Record: Nakul Tiruviluamala, 0.380854886788634440, 19 December 2026 (github.com/theslyprofessor/opt-certs-2026-12), which refines curves by Ahraz Arifuddin (github.com/Foundation-0/math0), Devin Wright (NIGHTFALL, github.com/d3lefts/d3lefts), J. P. Samar (github.com/jsamar/erdos36-1b-ub-3506176) and Ethan Nathaniel Lee (doi.org/10.5281/zenodo.25143416), who built on Barisser, Lucas Ivers and Corollary Labs, among others; re-scored exactly by us, and submitted to Terence Tao's optimization-problems table (teorth.github.io/optimizationproblems). Floor: Nakul Tiruviluamala, 0.38068352 (github.com/theslyprofessor/opt-certs-2026-12, on the same table), with new inequalities and a new cover, after Ahraz Arifuddin's 0.380683413 (github.com/Foundation-0/math0) with a sharper integral bound, both for the method of Devin Wright (NIGHTFALL), 0.380683166 (github.com/d3lefts/d3lefts), which refines the method of "A lower bound of 0.380681 for the Erdős minimum overlap constant" (GPT-6.3 Astra, iis:2612.01406) with extra cases by J. P. Samar; checked by our own program, argument read by a second AI, not formally proved. The floor before those: Ethan Nathaniel Lee, 0.380662990878 (github.com/ethanlee-png/erdos36-lower-bound), using Corollary Labs' method, checked the same way. Best floor with a Lean proof: [Du2026-1b] on the same table, 304509/800000 = 0.38063625; its Lean proof rebuilt by us (github.com/math-optimization-problems/c1b-erdos-minimum-overlap-constant). Earlier floors: [Uma2026], 0.38058, and White (2022), 0.379005.</div></footer>
+<footer class="band" style="padding-top:0"><div class="wrap">Bounds as of 21 December 2026. Record: pinfloyd, 0.380854836288324906, 21 December 2026 (github.com/pinfloyd/minimum-overlap-1b-219136), which refines curves by Nakul Tiruviluamala (0.380854836288325093, github.com/theslyprofessor/opt-certs-2026-12) and DeepLSUN (github.com/DeepLSUN/optimization-certificates), who built on Quantaegis and Corollary Labs; re-scored exactly by us, and submitted to Terence Tao's optimization-problems table (teorth.github.io/optimizationproblems). Floor: J. P. Samar, 0.380700126785831 (github.com/jsamar/erdos36-1b-lb-0380700126, on the same table), with nine Fourier coefficients instead of six. It follows Nakul Tiruviluamala's 0.38068352 (github.com/theslyprofessor/opt-certs-2026-12), with new inequalities and a new cover, and Ahraz Arifuddin's 0.380683413 (github.com/Foundation-0/math0) with a sharper integral bound, all for the method of Devin Wright (NIGHTFALL), 0.380683166 (github.com/d3lefts/d3lefts), which refines the method of "A lower bound of 0.380681 for the Erdős minimum overlap constant" (GPT-6.3 Astra, iis:2612.01406) with extra cases by J. P. Samar; checked by our own program, argument read by a second AI, not formally proved. The floor before those: Ethan Nathaniel Lee, 0.380662990878 (github.com/ethanlee-png/erdos36-lower-bound), using Corollary Labs' method, checked the same way. Best floor with a Lean proof: [Du2026-1b] on the same table, 304509/800000 = 0.38063625; its Lean proof rebuilt by us (github.com/math-optimization-problems/c1b-erdos-minimum-overlap-constant). Earlier floors: [Uma2026], 0.38058, and White (2022), 0.379005.</div></footer>
 
 <script>
 {
@@ -341,14 +342,14 @@ function bounds(){
   const W=sv3.clientWidth,H=sv3.clientHeight,lo=0.3788,hi=0.3812,m=16;
   const X=v=>m+(v-lo)/(hi-lo)*(W-2*m),y=100,nw=W<520;
   let s=`<rect x="${X(0.379005)}" y="${y-14}" width="${X(0.3808549)-X(0.379005)}" height="28" fill="var(--b)" opacity=".55"/>`;
-  s+=`<rect x="${X(0.380683)}" y="${y-14}" width="${X(0.3808549)-X(0.380683)}" height="28" fill="var(--a)" opacity=".45"/>`;
-  s+=`<text x="${(X(0.379005)+X(0.380683))/2}" y="${y+5}" text-anchor="middle" style="stroke:none">${nw?'ruled out':'ruled out in 2026'}</text>`;
-  if(!nw)s+=`<text x="${(X(0.380683)+X(0.3808549))/2}" y="${y+5}" text-anchor="middle" style="stroke:none;font-weight:600">c is here</text>`;
+  s+=`<rect x="${X(0.3807001)}" y="${y-14}" width="${X(0.3808549)-X(0.3807001)}" height="28" fill="var(--a)" opacity=".45"/>`;
+  s+=`<text x="${(X(0.379005)+X(0.3807001))/2}" y="${y+5}" text-anchor="middle" style="stroke:none">${nw?'ruled out':'ruled out in 2026'}</text>`;
+  if(!nw)s+=`<text x="${(X(0.3807001)+X(0.3808549))/2}" y="${y+5}" text-anchor="middle" style="stroke:none;font-weight:600">c is here</text>`;
   s+=`<line x1="${m}" x2="${W-m}" y1="${y+14}" y2="${y+14}" stroke="var(--ink)"/>`;
   const mk=(v,col,txt,yy,anchor,dash)=>{const up=yy<y;s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${up?yy+6:y+14}" y2="${up?y-14:yy-14}" stroke="${col}" stroke-width="2.5"${dash?' stroke-dasharray="4 3"':''}/><text x="${X(v)}" y="${yy}" text-anchor="${anchor}" style="fill:${col};font-weight:600">${txt}</text>`;};
   mk(0.379005,'var(--mute)',nw?'Old floor 0.379005':'Old floor 0.379005 (2022)',y+70,'start',true);
   mk(0.3808549,'var(--a)',nw?'Ceiling 0.3808549':'Best proven ceiling 0.3808549',y-42,'end');
-  mk(0.380683,'var(--ink)',nw?'Proven floor 0.3806835':'Proven floor 0.3806835 (2026)',y+102,'end');
+  mk(0.3807001,'var(--ink)',nw?'Proven floor 0.3807001':'Proven floor 0.3807001 (2026)',y+102,'end');
   mk(0.380866,'var(--red)',nw?'Our curve 0.380866':'Our best curve 0.380866',y-72,'end');
   sv3.innerHTML=s;
 }
